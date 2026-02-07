@@ -35,15 +35,15 @@ cmake_minimum_required(VERSION 3.13)
 include($ENV{FREERTOS_KERNEL_PATH}/portable/ThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake)
 #include(C:/Users/ivoca/Desktop/excluir/aaaaa/FreeRTOS-Kernel/portable/ThirdParty/GCC/RP2040/FreeRTOS_Kernel_import.cmake)
 
-project(sistema_multisensorial C CXX ASM)
+project(sistema_multissensorial C CXX ASM)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
 
 # Initialize the SDK
 pico_sdk_init()
 
-add_executable(sistema_multisensorial 
-    sistema_multisensorial.c
+add_executable(sistema_multissensorial 
+    sistema_multissensorial.c
     src/mqtt_comm.c
     src/wifi_conn.c
     src/sensors.c
@@ -54,10 +54,10 @@ add_executable(sistema_multisensorial
     src/atuadores.c
 )
 
-target_include_directories(sistema_multisensorial PRIVATE ${CMAKE_CURRENT_LIST_DIR})
+target_include_directories(sistema_multissensorial PRIVATE ${CMAKE_CURRENT_LIST_DIR})
  
 # pull in common dependencies
-target_link_libraries(sistema_multisensorial
+target_link_libraries(sistema_multissensorial
     pico_stdlib
     FreeRTOS-Kernel
     FreeRTOS-Kernel-Heap4
@@ -74,8 +74,8 @@ target_link_libraries(sistema_multisensorial
     pico_cyw43_driver
 )
 
-pico_enable_stdio_uart(sistema_multisensorial 0)
-pico_enable_stdio_usb(sistema_multisensorial 1)
+pico_enable_stdio_uart(sistema_multissensorial 0)
+pico_enable_stdio_usb(sistema_multissensorial 1)
 
 # create map/bin/hex/uf2 file etc.
-pico_add_extra_outputs(sistema_multisensorial)
+pico_add_extra_outputs(sistema_multissensorial)
